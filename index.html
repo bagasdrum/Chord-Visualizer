@@ -23,26 +23,35 @@ svg{width:100%;height:100%;display:block}.metal{stroke:#aeb9c8;stroke-width:5;fi
 <body><main>
 <header><div><h1>Drum Cover Visualizer Lite</h1><small>Wireframe drummer · MIDI-driven animation · lightweight mode</small></div><label class="file">Pilih MIDI <input id="midi" type="file" accept=".mid,.midi,audio/midi" hidden></label></header>
 <section class="panel"><div class="stage">
-<svg viewBox="0 0 900 440" role="img" aria-label="Drummer stickman and drum kit">
+<svg viewBox="0 0 900 440" role="img" aria-label="Right-handed acoustic drum kit layout">
 <g id="kit">
-<path class="metal" d="M450 335V405M130 270V390M760 255V390M270 270V385M625 270V385"/>
-<g id="crashL"><path class="cym" d="M70 205 Q135 188 200 205 Q135 222 70 205Z"/><path class="metal" d="M135 205V300"/></g>
-<g id="crashR"><path class="cym" d="M700 190 Q770 173 840 190 Q770 207 700 190Z"/><path class="metal" d="M770 190V300"/></g>
-<g id="hihat"><path class="cym" d="M205 265 Q250 251 295 265 Q250 279 205 265Z"/><path class="metal" d="M250 265V350"/></g>
-<g id="snare"><ellipse class="drum" cx="365" cy="330" rx="58" ry="25"/><path class="metal" d="M307 330V365M423 330V365"/></g>
-<g id="tom1"><ellipse class="drum" cx="425" cy="245" rx="48" ry="22"/><path class="metal" d="M377 245V290M473 245V290"/></g>
-<g id="tom2"><ellipse class="drum" cx="535" cy="245" rx="48" ry="22"/><path class="metal" d="M487 245V290M583 245V290"/></g>
-<g id="floor"><ellipse class="drum" cx="660" cy="330" rx="56" ry="27"/><path class="metal" d="M604 330V390M716 330V390"/></g>
-<g id="kick"><ellipse class="drum" cx="470" cy="365" rx="70" ry="49"/><circle cx="470" cy="365" r="12" fill="#e6a0a5"/></g>
-<g id="china"><path class="cym" d="M25 145 Q80 125 130 145 L119 153 Q80 139 37 153Z"/><path class="metal" d="M80 145V270"/></g>
-<g id="splash"><path class="cym" d="M590 145 Q630 132 670 145 Q630 158 590 145Z"/><path class="metal" d="M630 145V245"/></g>
+<!-- Cymbal stands -->
+<path class="metal" d="M145 165V345M245 245V365M650 145V330M760 205V350M820 125V315M450 115V235"/>
+<!-- Left crash and hi-hat -->
+<g id="crashL"><path class="cym" d="M82 155 Q145 132 208 155 Q145 178 82 155Z"/><path class="metal" d="M145 155V300"/></g>
+<g id="hihat"><path class="cym" d="M198 255 Q245 239 292 255 Q245 271 198 255Z"/><path class="cym" d="M201 263 Q245 250 289 263" opacity=".8"/><path class="metal" d="M245 255V355"/></g>
+<!-- Rack toms: high to low -->
+<g id="tom1"><ellipse class="drum" cx="405" cy="238" rx="43" ry="21"/><path class="metal" d="M362 238V278M448 238V278"/></g>
+<g id="tom2"><ellipse class="drum" cx="500" cy="245" rx="48" ry="23"/><path class="metal" d="M452 245V285M548 245V285"/></g>
+<!-- Snare and kick -->
+<g id="snare"><ellipse class="drum" cx="330" cy="316" rx="54" ry="25"/><path class="metal" d="M276 316V360M384 316V360"/></g>
+<g id="kick"><ellipse class="drum" cx="455" cy="355" rx="91" ry="62"/><ellipse cx="455" cy="355" rx="25" ry="18" fill="#e6a0a5" stroke="#f0c0c4" stroke-width="2"/><path class="metal" d="M365 385L355 410M545 385L555 410"/></g>
+<!-- Two floor toms on drummer's right -->
+<g id="floor"><ellipse class="drum" cx="615" cy="320" rx="53" ry="27"/><path class="metal" d="M562 320V385M668 320V385"/></g>
+<g id="floor2"><ellipse class="drum" cx="710" cy="342" rx="48" ry="25"/><path class="metal" d="M662 342V398M758 342V398"/></g>
+<!-- Right-side ride and crash, plus effects cymbals -->
+<g id="ride"><path class="cym" d="M690 215 Q755 193 820 215 Q755 237 690 215Z"/><path class="metal" d="M755 215V340"/></g>
+<g id="crashR"><path class="cym" d="M570 145 Q630 122 690 145 Q630 168 570 145Z"/><path class="metal" d="M630 145V290"/></g>
+<g id="china"><path class="cym" d="M770 115 Q824 96 875 115 L862 128 Q823 112 783 128Z"/><path class="metal" d="M823 115V270"/></g>
+<g id="splash"><path class="cym" d="M390 112 Q430 99 470 112 Q430 125 390 112Z"/><path class="metal" d="M430 112V225"/></g>
 </g>
 <g id="drummer">
-<circle cx="450" cy="92" r="34" fill="#d6dce5"/><path class="body" d="M450 130V235M450 155L390 205M450 155L515 205M450 235L410 300M450 235L500 300"/>
-<path id="armL" class="skin" d="M390 205L350 270"/><path id="armR" class="skin" d="M515 205L550 270"/>
-<circle class="joint" cx="390" cy="205" r="7"/><circle class="joint" cx="515" cy="205" r="7"/>
-<path id="stickL" stroke="#f4e3bd" stroke-width="5" stroke-linecap="round" d="M350 270L315 235"/><path id="stickR" stroke="#f4e3bd" stroke-width="5" stroke-linecap="round" d="M550 270L585 235"/>
-<path class="metal" d="M405 300L390 335M500 300L520 335"/>
+<circle cx="450" cy="58" r="29" fill="#d6dce5"/>
+<path class="body" d="M450 88V190M450 112L380 150M450 112L535 150M450 190L405 250M450 190L505 250"/>
+<path id="armL" class="skin" d="M380 150L330 260"/><path id="armR" class="skin" d="M535 150L565 245"/>
+<circle class="joint" cx="380" cy="150" r="7"/><circle class="joint" cx="535" cy="150" r="7"/>
+<path id="stickL" stroke="#f4e3bd" stroke-width="5" stroke-linecap="round" d="M330 260L300 285"/><path id="stickR" stroke="#f4e3bd" stroke-width="5" stroke-linecap="round" d="M565 245L600 220"/>
+<path class="metal" d="M405 250L385 290M505 250L525 290"/>
 </g></svg></div>
 <div class="controls" style="margin-top:12px"><button id="play" disabled>▶ Play</button><button id="stop" disabled>■ Stop</button><button id="demo">Demo hits</button><button id="pattern">▶ Default groove</button><label class="muted">Tempo <select id="speed"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></label></div>
 <input class="timeline" id="seek" type="range" min="0" max="1000" value="0" disabled>
