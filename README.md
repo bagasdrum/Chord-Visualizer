@@ -14,3 +14,7 @@ Open `index.html` in a modern browser. No installation or build step is required
 
 ## Next
 Improve drum-map editor, playback clock/seek accuracy, MP3 synchronization, limb targeting and foot/pedal animation. This is an early functional prototype; test with different MIDI exports because drum maps and percussion channel conventions vary.
+
+
+## Built-in pattern
+The page opens with a ready-to-play 4-bar basic rock groove at 100 BPM. Press **Play** immediately, or choose **Default groove** to reload it. Importing a MIDI file replaces the built-in pattern.
