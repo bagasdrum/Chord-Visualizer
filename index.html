@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drum Cover Visualizer Lite</title>
+<style>
+:root{color-scheme:dark;--bg:#101319;--panel:#191f29;--line:#344050;--muted:#94a2b5;--hit:#7ce0bd;--accent:#80aaff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#edf2f8;font:14px/1.45 system-ui,Segoe UI,sans-serif}
+main{max-width:1120px;margin:auto;padding:18px}header{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1{font-size:20px;margin:0}small,.muted{color:var(--muted)}button,.file{background:#252e3b;color:#edf2f8;border:1px solid #3b485a;border-radius:8px;padding:9px 12px;cursor:pointer}button:hover,.file:hover{border-color:var(--accent)}button:disabled{opacity:.4;cursor:default}
+.panel{background:var(--panel);border:1px solid #283342;border-radius:12px;padding:14px;margin-top:14px}
+.stage{height:min(54vw,440px);min-height:280px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 80%,#252e3a,#151a22 68%);border-radius:9px}
+svg{width:100%;height:100%;display:block}.metal{stroke:#aeb9c8;stroke-width:5;fill:none;stroke-linecap:round}.drum{fill:#a52f42;stroke:#e17b84;stroke-width:3}.skin{stroke:#e7c39b;stroke-width:9;stroke-linecap:round;fill:none}.body{stroke:#d5dce6;stroke-width:10;stroke-linecap:round;fill:none}.joint{fill:#d5dce6}.cym{fill:#c6a34d;stroke:#f1d47b;stroke-width:3}.hit{filter:drop-shadow(0 0 9px #7ce0bd);stroke:#7ce0bd!important}.glow{filter:drop-shadow(0 0 14px #7ce0bd);}.vibrate{animation:shake 110ms linear 2}.swing{animation:swing 170ms ease-out}.flash{animation:flash 160ms ease-out}
+@keyframes shake{0%,100%{transform:translate(0)}25%{transform:translate(-2px,1px)}75%{transform:translate(2px,-1px)}}
+@keyframes swing{0%{transform:rotate(0)}45%{transform:rotate(5deg)}100%{transform:rotate(0)}}
+@keyframes flash{0%{opacity:1}100%{opacity:.72}}
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.controls input[type=range]{flex:1;min-width:120px}input,select{accent-color:var(--accent)}.timeline{width:100%;margin-top:12px}.stats{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;color:var(--muted);font-size:12px}
+.roll{height:130px;overflow:auto;background:#111720;border-radius:8px;margin-top:12px;position:relative}.roll canvas{display:block}
+.legend{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:8px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+@media(max-width:600px){main{padding:12px}.stage{min-height:250px}.panel{padding:10px}}
+</style>
+</head>
+<body><main>
+<header><div><h1>Drum Cover Visualizer Lite</h1><small>Wireframe drummer · MIDI-driven animation · lightweight mode</small></div><label class="file">Pilih MIDI <input id="midi" type="file" accept=".mid,.midi,audio/midi" hidden></label></header>
+<section class="panel"><div class="stage">
+<svg viewBox="0 0 900 440" role="img" aria-label="Drummer stickman and drum kit">
+<g id="kit">
+<path class="metal" d="M450 335V405M130 270V390M760 255V390M270 270V385M625 270V385"/>
+<g id="crashL"><path class="cym" d="M70 205 Q135 188 200 205 Q135 222 70 205Z"/><path class="metal" d="M135 205V300"/></g>
+<g id="crashR"><path class="cym" d="M700 190 Q770 173 840 190 Q770 207 700 190Z"/><path class="metal" d="M770 190V300"/></g>
+<g id="hihat"><path class="cym" d="M205 265 Q250 251 295 265 Q250 279 205 265Z"/><path class="metal" d="M250 265V350"/></g>
+<g id="snare"><ellipse class="drum" cx="365" cy="330" rx="58" ry="25"/><path class="metal" d="M307 330V365M423 330V365"/></g>
+<g id="tom1"><ellipse class="drum" cx="425" cy="245" rx="48" ry="22"/><path class="metal" d="M377 245V290M473 245V290"/></g>
+<g id="tom2"><ellipse class="drum" cx="535" cy="245" rx="48" ry="22"/><path class="metal" d="M487 245V290M583 245V290"/></g>
+<g id="floor"><ellipse class="drum" cx="660" cy="330" rx="56" ry="27"/><path class="metal" d="M604 330V390M716 330V390"/></g>
+<g id="kick"><ellipse class="drum" cx="470" cy="365" rx="70" ry="49"/><circle cx="470" cy="365" r="12" fill="#e6a0a5"/></g>
+<g id="china"><path class="cym" d="M25 145 Q80 125 130 145 L119 153 Q80 139 37 153Z"/><path class="metal" d="M80 145V270"/></g>
+<g id="splash"><path class="cym" d="M590 145 Q630 132 670 145 Q630 158 590 145Z"/><path class="metal" d="M630 145V245"/></g>
+</g>
+<g id="drummer">
+<circle cx="450" cy="92" r="34" fill="#d6dce5"/><path class="body" d="M450 130V235M450 155L390 205M450 155L515 205M450 235L410 300M450 235L500 300"/>
+<path id="armL" class="skin" d="M390 205L350 270"/><path id="armR" class="skin" d="M515 205L550 270"/>
+<circle class="joint" cx="390" cy="205" r="7"/><circle class="joint" cx="515" cy="205" r="7"/>
+<path id="stickL" stroke="#f4e3bd" stroke-width="5" stroke-linecap="round" d="M350 270L315 235"/><path id="stickR" stroke="#f4e3bd" stroke-width="5" stroke-linecap="round" d="M550 270L585 235"/>
+<path class="metal" d="M405 300L390 335M500 300L520 335"/>
+</g></svg></div>
+<div class="controls" style="margin-top:12px"><button id="play" disabled>▶ Play</button><button id="stop" disabled>■ Stop</button><button id="demo">Demo hits</button><label class="muted">Tempo <select id="speed"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></label></div>
+<input class="timeline" id="seek" type="range" min="0" max="1000" value="0" disabled>
+<div class="stats"><span id="fileInfo">Belum ada MIDI</span><span id="time">00:00 / 00:00</span><span id="bpm">Tempo: —</span><span id="notes">0 drum hits</span></div>
+<div class="roll"><canvas id="roll" width="1000" height="130"></canvas></div>
+<div class="legend"><span><i class="dot" style="background:#7ce0bd"></i>Kick</span><span><i class="dot" style="background:#80aaff"></i>Snare</span><span><i class="dot" style="background:#e4bd64"></i>Cymbal / Hi-hat</span><span><i class="dot" style="background:#c58be8"></i>Tom</span></div>
+</section>
+<p class="muted">MIDI drum channel / note map dibaca otomatis dengan pemetaan GM dasar. Klik Demo hits untuk menguji getaran dan lampu tanpa file MIDI.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);let events=[],duration=0,playing=false,origin=0,offset=0,raf=0,tempo=120;
+const map={36:"kick",35:"kick",38:"snare",40:"snare",42:"hihat",44:"hihat",46:"hihat",49:"crashR",57:"crashR",55:"china",51:"crashR",52:"china",53:"ride",48:"tom1",50:"tom1",45:"tom2",47:"tom2",43:"floor",41:"floor", splash: "splash"};
+function vlq(b,p){let v=0,x;do{x=b[p.i++];v=(v<<7)|(x&127)}while(x&128);return v}
+function parseMidi(buf){const b=new Uint8Array(buf);let p=0;const u32=()=>{let n=(b[p]*0x1000000)+(b[p+1]<<16)+(b[p+2]<<8)+b[p+3];p+=4;return n},u16=()=>{let n=(b[p]<<8)|b[p+1];p+=2;return n};if(String.fromCharCode(...b.slice(0,4))!=="MThd")throw Error("File MIDI tidak valid");p=4;const hlen=u32(),format=u16(),tracks=u16(),division=u16();p=8+hlen;if(division&0x8000)throw Error("SMPTE MIDI belum didukung");let all=[],maxTick=0,tempos=[{tick:0,us:500000}];for(let t=0;t<tracks;t++){if(String.fromCharCode(...b.slice(p,p+4))!=="MTrk")throw Error("Track MIDI rusak");p+=4;const len=u32(),end=p+len;let tick=0,status=0;while(p<end){tick+=vlq(b,{get i(){return p},set i(v){p=v}});let s=b[p];if(s<128){s=status}else{p++;if(s<240)status=s}if(s===255){const type=b[p++],n=vlq(b,{get i(){return p},set i(v){p=v}});if(type===81&&n===3)tempos.push({tick,us:(b[p]<<16)|(b[p+1]<<8)|b[p+2]});p+=n;continue}if(s===240||s===247){const n=vlq(b,{get i(){return p},set i(v){p=v}});p+=n;continue}const kind=s&240,ch=s&15;let a=b[p++],v=(kind===192||kind===208)?0:b[p++];if(kind===144&&v>0&&ch===9){all.push({tick,note:a,velocity:v});maxTick=Math.max(maxTick,tick)}}p=end} }
+tempos.sort((a,b)=>a.tick-b.tick);let sec=0,last=0,us=500000;const tempoAt=t=>{for(const x of tempos){if(x.tick>t)break;us=x.us}return us};let lastUs=tempoAt(0);const points=[{tick:0,sec:0}];for(const x of tempos.slice(1)){sec+=(x.tick-last)*lastUs/(division*1e6);last=x.tick;lastUs=x.us;points.push({tick:last,sec})}function toSec(t){let q=points[0];for(const x of points){if(x.tick>t)break;q=x}return q.sec+(t-q.tick)*tempoAt(t)/(division*1e6)}return {events:all.map(e=>({...e,time:toSec(e.tick)})).sort((a,b)=>a.time-b.time),duration:toSec(maxTick),tempo:Math.round(60000000/tempos[0].us)}}
+function hit(note,vel=90){let id=map[note]||"snare",el=$(id);if(!el)return;el.classList.remove("vibrate","glow","flash","swing");void el.getBoundingClientRect();el.classList.add(id.includes("crash")||id==="china"||id==="hihat"||id==="splash"?"swing":"vibrate","glow","flash");setTimeout(()=>el.classList.remove("glow","flash","vibrate","swing"),220);let arm=note===36||note===35?"armR":(note===42||note===44||note===46?"armL":(Math.random()>.5?"armL":"armR"));$(arm).style.transform="translateY(12px)";setTimeout(()=>$(arm).style.transform="",100)}
+function draw(){let c=$("roll"),x=c.getContext("2d");x.clearRect(0,0,c.width,c.height);x.fillStyle="#111720";x.fillRect(0,0,c.width,c.height);let lanes=[36,38,42,46,48,50,45,43,49,55];let colors=["#7ce0bd","#80aaff","#e4bd64","#e4bd64","#c58be8","#c58be8","#c58be8","#c58be8","#e4bd64","#e4bd64"];lanes.forEach((n,i)=>{let y=i*13;x.fillStyle="#202a36";x.fillRect(0,y,c.width,1);x.fillStyle=colors[i];events.filter(e=>e.note===n).forEach(e=>{x.fillRect(e.time/Math.max(duration,1)*c.width,y+2,Math.max(2,e.velocity/127*7),9)})})}
+function fmt(s){let m=Math.floor(s/60),r=Math.floor(s%60);return String(m).padStart(2,"0")+":"+String(r).padStart(2,"0")}
+function frame(now){if(!playing)return;let current=Math.min(duration,offset+(now-origin)/1000*Number($("speed").value));while(events.length&&events[0].time<=current){let e=events.shift();hit(e.note,e.velocity)}$("seek").value=duration?current/duration*1000:0;$("time").textContent=fmt(current)+" / "+fmt(duration);if(current>=duration){playing=false;$("play").textContent="▶ Play";return}raf=requestAnimationFrame(frame)}
+function start(){if(!duration)return;playing=true;origin=performance.now();$("play").textContent="Ⅱ Pause";raf=requestAnimationFrame(frame)}
+$("midi").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=parseMidi(await f.arrayBuffer());events=d.events.slice();duration=d.duration;tempo=d.tempo;$("fileInfo").textContent=f.name;$("notes").textContent=events.length+" drum hits";$("bpm").textContent="Tempo awal: "+tempo+" BPM";$("play").disabled=$("stop").disabled=$("seek").disabled=false;$("seek").value=0;draw();offset=0;$("time").textContent=fmt(0)+" / "+fmt(duration)}catch(err){alert(err.message)}};
+$("play").onclick=()=>{if(playing){playing=false;cancelAnimationFrame(raf);offset=Number($("seek").value)/1000*duration;$("play").textContent="▶ Play"}else{if(Number($("seek").value)>=1000){$("seek").value=0;offset=0}start()}};
+$("stop").onclick=()=>{playing=false;cancelAnimationFrame(raf);offset=0;$("seek").value=0;$("play").textContent="▶ Play";$("time").textContent=fmt(0)+" / "+fmt(duration)};
+$("seek").oninput=()=>{playing=false;cancelAnimationFrame(raf);offset=Number($("seek").value)/1000*duration;$("play").textContent="▶ Play";$("time").textContent=fmt(offset)+" / "+fmt(duration)};
+$("demo").onclick=()=>{[36,42,38,50,49,38,46,36].forEach((n,i)=>setTimeout(()=>hit(n),i*180))};
+document.addEventListener("keydown",e=>{if(e.repeat)return;let keys={a:36,s:38,d:42,f:46,g:50,h:45,j:43,k:49,l:55};if(keys[e.key.toLowerCase()])hit(keys[e.key.toLowerCase()])});
+</script></body></html>
