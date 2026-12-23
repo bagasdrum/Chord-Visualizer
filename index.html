@@ -86,7 +86,10 @@ function renderEditor(){let g=$("stepGrid");g.innerHTML='<span></span>'+Array.fr
 function buildPatternEvents(){let bpm=Math.max(40,Math.min(240,Number($("bpmInput").value)||100)),beat=60/bpm,bar=beat*4;events=[];for(let barNo=0;barNo<4;barNo++)lanes.forEach(l=>pattern[l.note].forEach((on,i)=>{if(on)events.push({time:barNo*bar+i*beat/4,note:l.note,velocity:l.note===42?75:100})}));events.sort((a,b)=>a.time-b.time);duration=bar*4;tempo=bpm;offset=0;playIndex=0;playing=false;cancelAnimationFrame(raf);$("fileInfo").textContent="Pattern Editor · 4 bars";$("notes").textContent=events.length+" drum hits";$("bpm").textContent="Tempo: "+bpm+" BPM";$("play").disabled=$("stop").disabled=$("seek").disabled=false;$("seek").value=0;$("play").textContent="▶ Play";$("time").textContent=fmt(0)+" / "+fmt(duration);draw()}
 function loadDefaultPattern(){pattern={36:Array.from({length:16},(_,i)=>i===0||i===8),38:Array.from({length:16},(_,i)=>i===4||i===12),42:Array.from({length:16},(_,i)=>i%2===0),46:Array(16).fill(false),50:Array.from({length:16},(_,i)=>i===14),45:Array(16).fill(false),49:Array.from({length:16},(_,i)=>i===0),51:Array(16).fill(false)};$("bpmInput").value=100;renderEditor();buildPatternEvents()}
 
-$("pattern").onclick=()=>{loadDefaultPattern();start()};
+$("pattern").onclick=()=>{buildPatternEvents();start()};
+$("bpmInput").onchange=buildPatternEvents;
+$("clearPattern").onclick=()=>{lanes.forEach(l=>pattern[l.note]=Array(16).fill(false));renderEditor();buildPatternEvents()};
+$("resetPattern").onclick=loadDefaultPattern;
 loadDefaultPattern();
 
 document.addEventListener("keydown",e=>{if(e.repeat)return;let keys={a:36,s:38,d:42,f:46,g:50,h:45,j:43,k:49,l:55};if(keys[e.key.toLowerCase()])hit(keys[e.key.toLowerCase()])});
